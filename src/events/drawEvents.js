@@ -72,4 +72,8 @@ export const initDrawEvents = () => {
     canvas.addEventListener("mousedown", startPosition);
     canvas.addEventListener("mouseup", endPosition);
     canvas.addEventListener("mousemove", drawEvent);
+
+    // touch events for mobile
+    canvas.addEventListener("touchstart", (e) => startPosition(e.touches[0]));
+    canvas.addEventListener("touchend", endPosition);
 };
